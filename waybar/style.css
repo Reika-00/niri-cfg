@@ -1,0 +1,86 @@
+@define-color foreground #ffffff;
+@define-color foreground-inactive #aaaaaa;
+@define-color background #000000;
+
+
+* {
+    /* Название шрифта в кавычках, чтобы не было ошибок */
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 15px;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    text-shadow: none;
+    transition: none;
+}
+
+#waybar {
+    color: @foreground;
+    background-color: @background;
+}
+
+/* --- ВОРКСПЕЙСЫ --- */
+
+#workspaces button {
+    color: @foreground;
+    background: transparent; 
+    padding: 0 0px;          
+    margin: 0;
+}
+
+
+#workspaces button.urgent {
+    color: #eb4d4b;
+}
+
+#workspaces button.empty {
+    color: @foreground-inactive;
+}
+
+/* Убираем эффекты при наведении, чтобы не вылезали квадраты */
+
+/* --- МОДУЛИ СЛЕВА --- */
+
+#memory,
+#temperature {
+    padding-left: 15px;
+}
+
+/* --- МОДУЛИ СПРАВА --- */
+
+#pulseaudio,
+#battery,
+#backlight,
+#language,
+#tray {
+    padding-right: 15px;
+}
+
+/* Специфичные фиксы для трея */
+#tray {
+    padding-right: 10px;
+}
+
+#tray > .passive,
+#tray > .active,
+#tray > .needs-attention {
+    margin-right: 8px;
+}
+
+/* Убираем фон у всех модулей на всякий случай */
+#battery,
+#cpu,
+#memory,
+#temperature,
+#backlight,
+#wireplumber,
+#language,
+#tray {
+    background: transparent;
+}
+
+#clock {
+    color: @foreground;
+    background: transparent;
+    padding: 0 15px;
+}
