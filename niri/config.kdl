@@ -1,5 +1,6 @@
-spawn-at-startup "env" "LC_ALL=C.utf8" "waybar"
-spawn-at-startup "swaybg" "-i" "/home/kuwky/pictures/wallpapers/lentyiden.jpg" "-m" "fill"
+// -------------------------------------
+spawn-at-startup "waybar"
+spawn-at-startup "swaybg" "-i" "/home/rei/.config/niri/wallpaper/lain2.jpg" "-m" "fill"
 spawn-at-startup "pipewire"
 spawn-at-startup "pipewire-pulse"
 spawn-at-startup "wireplumber"
@@ -8,7 +9,15 @@ spawn-at-startup "wl-paste" "--type" "text" "--watch" "cliphist" "store"
 spawn-at-startup "wl-paste" "--type" "image" "--watch" "cliphist" "store"
 spawn-at-startup "swaync"
 spawn-at-startup "blueman-applet"
-spawn-at-startup "cmst"
+spawn-at-startup "nm-applet"
+
+
+spawn-at-startup "swayidle" "-w" \
+    "timeout" "600" "swaylock -f -c 000000" \
+    "timeout" "610" "niri msg action power-off-monitors" \
+    "resume" "niri msg action power-on-monitors" \
+    "before-sleep" "swaylock -f -c 000000"
+
 
 prefer-no-csd
 
@@ -19,8 +28,8 @@ environment {
 // ------------------- INPUT
 
 cursor {
-	xcursor-theme "cursor"
-	xcursor-size 1
+	xcursor-theme "Vanilla-DMZ-AA"
+	xcursor-size 2
 	
 	// hide-when-typing
 	hide-after-inactive-ms 10000
@@ -45,7 +54,7 @@ input {
     }
 
     trackpoint {
-	accel-speed 0.5
+	accel-speed 0.6
     }
 
     focus-follows-mouse max-scroll-amount="25%"
@@ -76,7 +85,7 @@ layout {
 
     focus-ring {
         width 1
-        active-color "#928374"
+        active-color "#BC7082"
         inactive-color "#928374"
         urgent-color "#cc241d"
     }
@@ -146,8 +155,10 @@ binds {
     Mod+Return hotkey-overlay-title="Terminal" { spawn "alacritty"; }
     Mod+D hotkey-overlay-title="Launcher" { spawn "fuzzel"; }
 	  Mod+B hotkey-overlay-title="Browser" {spawn "librewolf"; }
-	  Mod+E hotkey-overlay-title="Files" { spawn "dolphin"; }
+	  Mod+E hotkey-overlay-title="Files" { spawn "nautilus"; }
     Mod+T hotkey-overlay-title="telegtam" { spawn "Telegram"; }
+    Mod+O hotkey-overlay-title="obs" { spawn "obs"; }
+
 //    Super+Alt+S allow-when-locked=true hotkey-overlay-title=null { spawn-sh "pkill orca || exec orca"; }
 
     XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+ -l 2.0"; }
